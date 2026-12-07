@@ -1,0 +1,162 @@
+/* A quiet '90s garden: pale yellow paper, little veggies, and soft bevels. */
+:root {
+  background: #fffce5;
+  color: #354a38;
+  --ink: #354a38;
+  --muted: #6b725e;
+  --line: #dcdcc1;
+  --teal: #4c704e;
+}
+
+body {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  background: #fffce5;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url('./veggie-garden.svg') repeat;
+  background-size: 760px 640px;
+  opacity: .58;
+}
+
+/* Keep the garden mostly in the margins, clear of labels and numbers. */
+main {
+  position: relative;
+  isolation: isolate;
+}
+
+main::before {
+  content: '';
+  position: absolute;
+  inset: 20px 10px 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 20px;
+  background: rgb(255 252 229 / .89);
+}
+
+.site-header {
+  background: #fafbe9;
+  border-bottom: 1px solid #c8cfac;
+  box-shadow: 0 3px 0 rgb(209 214 175 / .3);
+}
+
+.brand-icon {
+  background: #536f4d;
+  border: 1px solid #3f5a3b;
+  box-shadow: inset 1px 1px 0 #829774, 2px 2px 0 #d8dbb8;
+}
+
+.brand-secondary, .intro-description, .weight-description p,
+.section-toolbar p, .calculation-status, .clear-button {
+  color: #68715e;
+}
+
+.review-badge {
+  background: #fff2d7;
+  border-color: #dfcfac;
+  color: #80633c;
+  box-shadow: 1px 1px 0 #ede2be;
+}
+
+h1 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: -1.1px;
+  color: #3d593d;
+  text-shadow: 1px 2px 0 #f0e9be;
+}
+
+.eyebrow, .section-kicker, .result-caption {
+  font-family: 'Courier New', monospace;
+  color: #687a51;
+}
+
+.eyebrow { letter-spacing: 1.1px; }
+.method-link, .text-button { color: #4a6d46; }
+.section-toolbar h2 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 700;
+  font-size: 23px;
+  color: #3d593d;
+}
+
+.weight-panel, .fluid-card, .method-panel {
+  background: #fffef5;
+  border-color: #ccd2b2;
+  box-shadow: 3px 3px 0 rgb(217 215 176 / .45);
+}
+
+.section-icon, .fluid-number, .count-badge {
+  background: #edf2d9;
+  border-color: #d2dbb7;
+  color: #65794f;
+}
+
+.total-card {
+  border-radius: 9px;
+  box-shadow: inset 1px 1px 0 rgb(255 255 255 / .8), 3px 3px 0 rgb(217 215 176 / .4);
+}
+.total-volume { background: #edf3df; border-color: #c9d6b3; color: #4b6840; }
+.total-gir { background: #fff0d5; border-color: #e7d4aa; color: #88663b; }
+.total-sodium { background: #f8e8de; border-color: #e3cdbd; color: #8b6252; }
+.card-foot { border-color: rgb(105 110 65 / .15); }
+
+input[type=number], select {
+  border-color: #cdd3b9;
+  background-color: #fffffa;
+  box-shadow: inset 1px 2px 2px rgb(94 100 54 / .045);
+}
+.weight-input input { background: #fffffa; }
+input:hover, select:hover { border-color: #93aa79; }
+input:focus, select:focus {
+  border-color: #788f60;
+  box-shadow: 0 0 0 3px #eaf0d6;
+}
+:focus-visible { outline-color: #859d69; }
+.type-select { background-color: #f2f5e5; border-color: #d3dbbe; }
+.fluid-header { border-color: #e5e7d3; }
+.fluid-results { background: #f6f7eb; border-color: #e1e5ce; }
+.fluid-results output { color: #48603d; }
+.fluid-results>div, .field label>span, .field-hint { color: #707961; }
+.fluid-results>div { border-color: #dce1c8; }
+.formula-grid { background: #f6f7eb; border-color: #e1e5ce; }
+.method-content { color: #606d52; }
+.formula-grid dt { color: #48603d; }
+
+.add-fluid-button {
+  background: #eef3da;
+  border: 1px solid #a7ba8b;
+  border-top-color: #c1cea9;
+  border-left-color: #c1cea9;
+  color: #4c6b40;
+  box-shadow: inset 1px 1px 0 #fffef3, 2px 2px 0 #d4dbb3;
+}
+.add-fluid-button:hover { background: #e5edca; border-color: #95aa75; }
+.add-fluid-button:active { box-shadow: inset 1px 1px 0 #c7d2a9; transform: translate(1px, 1px); }
+.undo-notice { background: #4a6242; }
+footer { color: #778067; }
+
+@media (max-width: 760px) {
+  body::before { background-size: 610px 514px; opacity: .4; }
+  main::before { inset: 12px 9px 0; background: rgb(255 252 229 / .94); }
+  h1 { font-size: 32px; }
+  .section-toolbar h2 { font-size: 22px; }
+}
+
+@media (max-width: 380px) {
+  h1 { font-size: 29px; }
+}
+
+@media print {
+  body, :root { background: white; }
+  body::before, main::before { display: none; }
+}
