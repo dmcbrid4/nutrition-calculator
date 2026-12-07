@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="640" viewBox="0 0 760 640" fill="none">
+  <!-- Soft little infusion-bag friends. Decorative only; no animation. -->
+  <defs>
+    <g id="bag" stroke="#a7956d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Hanging loop, soft bag, and a gently wavy fluid level. -->
+      <path d="M24 13V8a6 6 0 0 1 12 0v5"/>
+      <rect x="6" y="13" width="48" height="58" rx="10" fill="#fff9e6"/>
+      <path d="M10 37q10-4 20 0t20 0v24q0 6-7 6H17q-7 0-7-6Z" fill="currentColor" opacity=".7" stroke="none"/>
+      <path d="M12 22v9" stroke="#fffef4" stroke-width="3"/>
+      <path d="M13 44h4m-4 7h3m-3 7h4" opacity=".65"/>
+      <path d="M21 71v6h6v-6m7 0v6h6v-6" fill="#e5ddbd"/>
+      <!-- Short tubing and a tiny drip chamber. -->
+      <path d="M24 77v4m0 13v4q0 10 10 10h5q8 0 8-8"/>
+      <rect x="20" y="81" width="8" height="13" rx="4" fill="#fff9e6"/>
+      <path d="m24 84-1.5 3a1.7 1.7 0 0 0 3 0Z" fill="currentColor" stroke="none"/>
+      <!-- Rosy cheeks and a smile. -->
+      <g fill="#a7956d" stroke="none"><circle cx="24" cy="47" r="1.6"/><circle cx="38" cy="47" r="1.6"/></g>
+      <g fill="#e3b8a4" stroke="none"><ellipse cx="20" cy="52" rx="3.5" ry="2"/><ellipse cx="42" cy="52" rx="3.5" ry="2"/></g>
+      <path d="M27 53q4 5 8 0"/>
+    </g>
+    <g id="tpn" color="#ead09f">
+      <use href="#bag"/>
+      <text x="30" y="31" text-anchor="middle" font-family="'Courier New',monospace" font-size="10" font-weight="bold" fill="#a7956d">TPN</text>
+    </g>
+    <g id="iv" color="#c5d9d7">
+      <use href="#bag"/>
+      <text x="30" y="31" text-anchor="middle" font-family="'Courier New',monospace" font-size="10" font-weight="bold" fill="#a7956d">IV</text>
+    </g>
+  </defs>
+  <use href="#tpn" transform="translate(83 59) rotate(-17 30 48) scale(.86)"/>
+  <use href="#iv" transform="translate(615 102) rotate(13 30 48) scale(.82)"/>
+  <use href="#tpn" transform="translate(362 265) rotate(-9 30 48) scale(.86)"/>
+  <use href="#iv" transform="translate(77 436) rotate(16 30 48) scale(.8)"/>
+  <use href="#tpn" transform="translate(611 464) rotate(-14 30 48) scale(.84)"/>
+  <!-- A few tiny early-web confetti marks, with lots of breathing room. -->
+  <g stroke="#c5b987" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m332 78 2 6 6 2-6 2-2 6-2-6-6-2 6-2 2-6Z" fill="#eee3ac"/>
+    <path d="m208 328 2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5Z" fill="#eee3ac"/>
+    <path d="m491 552 2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5Z" fill="#eee3ac"/>
+    <path d="M503 211c-5-8-13-1-7 5l7 6 7-6c6-6-2-13-7-5Z" fill="#edcebc"/>
+    <path d="m228 563 4-4m-2 13 4-4"/>
+  </g>
+  <g fill="#c7c79a"><circle cx="235" cy="153" r="2"/><circle cx="571" cy="359" r="2.5"/><circle cx="450" cy="427" r="2"/><circle cx="48" cy="310" r="2"/></g>
+</svg>

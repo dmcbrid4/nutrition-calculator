@@ -1,4 +1,4 @@
-/* A quiet '90s garden: pale yellow paper, little veggies, and soft bevels. */
+/* A quiet '90s theme: pale yellow paper, smiling infusion bags, and soft bevels. */
 :root {
   background: #fffce5;
   color: #354a38;
@@ -21,12 +21,12 @@ body::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: url('./veggie-garden.svg') repeat;
+  background: url('./infusion-doodles.svg') repeat;
   background-size: 760px 640px;
   opacity: .58;
 }
 
-/* Keep the garden mostly in the margins, clear of labels and numbers. */
+/* Keep the doodles mostly in the margins, clear of labels and numbers. */
 main {
   position: relative;
   isolation: isolate;
