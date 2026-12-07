@@ -1,0 +1,8 @@
+{
+  "name": "nutrition-calculator-workspace",
+  "private": true,
+  "scripts": {
+    "start": "npm --prefix nicu-calculator start",
+    "test": "npm --prefix nicu-calculator test"
+  }
+}

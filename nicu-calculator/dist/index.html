@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Review continuous NICU fluid volume, glucose infusion rate, and sodium delivery using a clinician-entered dosing weight.">
+  <meta name="theme-color" content="#123f49">
+  <title>NICU · Fluid & nutrient calculator</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="./" class="brand" aria-label="NICU calculator home">
+        <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 4C13 9 7 15 7 20a9 9 0 0 0 18 0c0-5-6-11-9-16Z" stroke="currentColor" stroke-width="1.8"/><path d="M12 21h8m-4-4v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+        <span>NICU<span class="brand-secondary"> / Fluid calculator</span></span>
+      </a>
+      <span class="review-badge">Prototype · clinical review pending</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">CONTINUOUS INFUSIONS · 24-HOUR DELIVERY</p>
+        <h1 id="page-title">Fluid & nutrient calculator</h1>
+        <p class="intro-description">One view of fluid volume, glucose, and sodium across every infusion.</p>
+      </div>
+      <a class="method-link" href="#calculation-method">How it’s calculated <span aria-hidden="true">ⓘ</span></a>
+    </section>
+
+    <section class="weight-panel" aria-labelledby="weight-label">
+      <div class="weight-description">
+        <span class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 8h14l2 12H3L5 8Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 8V6a3 3 0 0 1 6 0v2m-3 4v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <div><label id="weight-label" for="weight">Dosing weight</label><p>Used for every fluid in this calculation.</p></div>
+      </div>
+      <div class="weight-entry">
+        <div class="input-unit weight-input"><input id="weight" type="number" step="any" min="0" inputmode="decimal" placeholder="e.g. 1.250" autocomplete="off" aria-describedby="weight-error"><span aria-hidden="true">kg</span></div>
+        <span class="field-error" id="weight-error"></span>
+      </div>
+      <div class="example-action"><button id="load-example" class="text-button" type="button">Try a fictional example</button><span id="example-label" hidden>Fictional data loaded</span></div>
+    </section>
+
+    <section class="summary-section" aria-label="Total delivery over 24 hours">
+      <div class="section-kicker"><span>DELIVERY AT CURRENT RATES</span><span>24 hours at a constant rate</span></div>
+      <div class="totals-grid">
+        <article class="total-card total-volume"><div class="total-heading"><h2>Total fluid volume</h2><span class="metric-icon" aria-hidden="true">≈</span></div><output id="total-volume" class="total-value">—</output><span class="total-unit">mL/kg/day</span><div class="card-foot">All continuous fluids</div></article>
+        <article class="total-card total-gir"><div class="total-heading"><h2>Total GIR</h2><svg class="metric-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m13 3-7 11h6l-1 7 7-11h-6l1-7Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></div><output id="total-gir" class="total-value">—</output><span class="total-unit">mg/kg/min</span><div class="card-foot">Glucose infusion rate</div></article>
+        <article class="total-card total-sodium"><div class="total-heading"><h2>Total sodium</h2><span class="sodium-symbol" aria-hidden="true">Na<span>+</span></span></div><output id="total-sodium" class="total-value">—</output><span class="total-unit">mEq/kg/day</span><div class="card-foot">Delivered at running rates</div></article>
+      </div>
+      <p id="calculation-status" class="calculation-status" role="status" aria-live="polite">Enter a dosing weight and complete the fluid inputs to see totals.</p>
+    </section>
+
+    <section class="fluids-section" aria-labelledby="fluids-title">
+      <div class="section-toolbar"><div><h2 id="fluids-title">Continuous fluids <span id="fluid-count" class="count-badge">1</span></h2><p>Enter the running rate and composition of each fluid. Use 0 when glucose or sodium is absent.</p></div><button id="clear-all" type="button" class="clear-button">Clear all</button></div>
+      <div id="fluid-list"></div>
+      <button id="add-fluid" class="add-fluid-button" type="button"><span aria-hidden="true">+</span> Add fluid</button>
+    </section>
+
+    <details id="calculation-method" class="method-panel">
+      <summary><span>Calculation method & assumptions</span><span class="details-plus" aria-hidden="true">+</span></summary>
+      <div class="method-content">
+        <p>Each fluid is projected over <strong>24 hours at its currently entered rate</strong>. This is not a record of volume already infused. Changing a rate updates delivery; it does not change the TPN prescription.</p>
+        <dl class="formula-grid">
+          <div><dt>Fluid volume · mL/kg/day</dt><dd>Rate (mL/hr) × 24 ÷ dosing weight (kg)</dd></div>
+          <div><dt>GIR · mg/kg/min</dt><dd>Dextrose (%) × rate (mL/hr) ÷ [6 × dosing weight (kg)]</dd></div>
+          <div><dt>Sodium from concentration · mEq/kg/day</dt><dd>Sodium (mEq/100 mL) × delivered volume (mL/kg/day) ÷ 100</dd></div>
+          <div><dt>TPN sodium from prescription · mEq/kg/day</dt><dd>Prescribed sodium (mEq/kg/day) × delivered volume (mL/kg/day) ÷ ordered TPN volume (mL/kg/day)</dd></div>
+        </dl>
+        <p>The TPN prescription and calculation must use the same dosing weight. The mEq/100 mL option represents the sodium concentration of the infused solution. Ordered volume is needed only to scale TPN sodium entered in mEq/kg/day.</p>
+        <p>Totals sum the unrounded contributions of every fluid. Results display to two decimal places; positive values below 0.005 display as &lt;0.01. Incomplete or invalid rows withhold totals rather than being treated as zero.</p>
+        <p class="reference">GIR reference: <a href="https://www.ucsfbenioffchildrens.org/-/media/project/ucsf/ucsf-bch/pdf/manuals/52_hypoglycemia.pdf?rev=8f7e68b14954452b88aafa6fb0981917" target="_blank" rel="noopener noreferrer">UCSF Intensive Care Nursery House Staff Manual, p. 154</a>. Sodium scaling follows the entered prescription and unit conversions; pharmacy and neonatology review is pending.</p>
+      </div>
+    </details>
+    <footer><span>Prototype for pharmacy & neonatology review before clinical use.</span><span>Entries stay in this page and are not saved.</span></footer>
+  </main>
+
+  <div id="undo-notice" class="undo-notice" hidden><span id="undo-message" role="status"></span><button id="undo-button" type="button">Undo</button><button id="dismiss-undo" type="button" aria-label="Dismiss notification">×</button></div>
+
+  <template id="fluid-template">
+    <article class="fluid-card">
+      <div class="fluid-header">
+        <div class="fluid-identity"><span class="fluid-number" aria-hidden="true"></span><div class="fluid-name-wrap"><label class="sr-only" data-name-label>Fluid name</label><input class="fluid-name" data-field="name" type="text" maxlength="80" autocomplete="off" spellcheck="false"></div></div>
+        <div class="fluid-controls"><label class="sr-only" data-type-label>Fluid type</label><select data-field="type" class="type-select"><option value="tpn">TPN</option><option value="fluid">Other fluid</option></select><button type="button" class="remove-fluid" data-action="remove" aria-label="Remove fluid"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m-9 0 1 13h10l1-13M10 11v5m4-5v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      </div>
+      <div class="fluid-inputs">
+        <div class="field" data-container="rate"><label data-label="rate">Running rate <span>mL/hr</span></label><input data-field="rate" type="number" step="any" min="0" inputmode="decimal" placeholder="0.00" autocomplete="off"><span class="field-error" data-error="rate"></span></div>
+        <div class="field" data-container="dextrose"><label data-label="dextrose">Dextrose <span>%</span></label><input data-field="dextrose" type="number" step="any" min="0" max="100" inputmode="decimal" placeholder="e.g. 10" autocomplete="off"><span class="field-error" data-error="dextrose"></span></div>
+        <div class="field method-field"><label data-label="sodiumMethod">Sodium entered as</label><select data-field="sodiumMethod"><option value="prescribed">mEq/kg/day</option><option value="concentration">mEq/100 mL</option></select><span class="field-hint" data-method-hint>Prescribed in TPN order</span></div>
+        <div class="field" data-container="sodium"><label data-label="sodium">Sodium <span data-sodium-unit>mEq/kg/day</span></label><input data-field="sodium" type="number" step="any" min="0" inputmode="decimal" placeholder="0.00" autocomplete="off"><span class="field-error" data-error="sodium"></span></div>
+        <div class="field ordered-field" data-container="orderedVolume"><label data-label="orderedVolume">Ordered TPN volume <span>mL/kg/day</span></label><input data-field="orderedVolume" type="number" step="any" min="0" inputmode="decimal" placeholder="e.g. 120" autocomplete="off"><span class="field-error" data-error="orderedVolume"></span></div>
+      </div>
+      <div class="fluid-results"><span class="result-caption">DELIVERED</span><div><span>Volume</span><output data-result="volume">—</output><span class="result-unit">mL/kg/day</span></div><div><span>GIR</span><output data-result="gir">—</output><span class="result-unit">mg/kg/min</span></div><div><span>Sodium</span><output data-result="sodium">—</output><span class="result-unit">mEq/kg/day</span></div></div>
+      <p class="row-error" data-row-error hidden></p>
+    </article>
+  </template>
+</body>
+</html>
